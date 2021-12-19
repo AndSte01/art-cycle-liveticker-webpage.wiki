@@ -2,10 +2,10 @@ Here are some more examples for the api.
 
 - [1. REST Api](#1-rest-api)
   - [1.1. `competition`](#11-competition)
-    - [without `id`](#without-id)
-      - [1.1.1. A response from a data provider implementing api Level 2](#111-a-response-from-a-data-provider-implementing-api-level-2)
-      - [1.1.2. A response from a data provider implementing api Level 1 at minimum requirements](#112-a-response-from-a-data-provider-implementing-api-level-1-at-minimum-requirements)
-    - [with `id`](#with-id)
+    - [1.1.1. without `id`](#111-without-id)
+      - [1.1.1.1. A response from a data provider implementing api Level 2](#1111-a-response-from-a-data-provider-implementing-api-level-2)
+      - [1.1.1.2. A response from a data provider implementing api Level 1 at minimum requirements](#1112-a-response-from-a-data-provider-implementing-api-level-1-at-minimum-requirements)
+    - [1.1.2. with `id`](#112-with-id)
 - [2. SSE Api](#2-sse-api)
 
 
@@ -13,9 +13,9 @@ Here are some more examples for the api.
 
 ## 1.1. `competition`
 
-###  without `id`
+###  1.1.1. without `id`
 
-#### 1.1.1. A response from a data provider implementing api Level 2
+#### 1.1.1.1. A response from a data provider implementing api Level 2
 ```json
 {
   "name": "name",
@@ -28,7 +28,7 @@ Here are some more examples for the api.
 }
 ```
 
-#### 1.1.2. A response from a data provider implementing api Level 1 at minimum requirements
+#### 1.1.1.2. A response from a data provider implementing api Level 1 at minimum requirements
 ```json
 {
   "id": 12,
@@ -36,7 +36,7 @@ Here are some more examples for the api.
 }
 ```
 
-###  with `id`
+###  1.1.2. with `id`
 
 
 # 2. SSE Api
