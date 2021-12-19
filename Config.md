@@ -1,6 +1,5 @@
-# 1. Config
+This documents describes how to configure the Webpage using the config.json file located under `config/config.json`
 
-- [1. Config](#1-config)
-  - [1.1. General](#11-general)
+- [1.1. General](#11-general)
 
 ## 1.1. General
