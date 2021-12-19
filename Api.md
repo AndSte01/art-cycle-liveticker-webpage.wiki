@@ -4,17 +4,22 @@ This document describes the api powering the live-ticker-webpage. The following 
   - [1.1. SSE, GET(/POST) and JSON](#11-sse-getpost-and-json)
   - [1.2. Api Levels](#12-api-levels)
   - [1.3. Table headings and their meaning](#13-table-headings-and-their-meaning)
+    - [1.3.1. Json](#131-json)
+    - [1.3.2. HTML Parameters](#132-html-parameters)
   - [1.4. not complying to api](#14-not-complying-to-api)
-  - [1.5. Lifeline diagram](#15-lifeline-diagram)
 - [2. REST Api](#2-rest-api)
-    - [2.0.1. Möglichkeit 1](#201-möglichkeit-1)
-    - [2.0.2. Möglichkeit 2](#202-möglichkeit-2)
-  - [2.1. The overview Request](#21-the-overview-request)
+  - [2.1. The `competition` subdirectory](#21-the-competition-subdirectory)
+    - [2.1.1. with `id` parameter](#211-with-id-parameter)
+    - [2.1.2. without `id`-parameter](#212-without-id-parameter)
+- [3. SSE api](#3-sse-api)
+- [4. Api queries in context](#4-api-queries-in-context)
+  - [4.1. Lifeline diagram](#41-lifeline-diagram)
+
 
 # 1. General
 
 ## 1.1. SSE, GET(/POST) and JSON
-
+***TODO***
 
 ## 1.2. Api Levels
 To cover different data sources there are different api levels, the lower the number the less is expected and supported. The levels are build to work on top of each other, meaning an element available to Level 0 is also available to Level 1 and so on. It is recommended to **implement at least level 2**, the use of level 0 is strongly discouraged. Level 1 is currently an intermediate solution and might be removed in the future. currently implemented api levels are:
@@ -28,6 +33,7 @@ To cover different data sources there are different api levels, the lower the nu
 ## 1.3. Table headings and their meaning
 To better understand the different headings in the tables below, here are their meanings:
 
+### 1.3.1. Json
 | heading     | meaning                                                            |
 | ----------- | ------------------------------------------------------------------ |
 | element     | name of the element in the described JSON                          |
@@ -36,47 +42,45 @@ To better understand the different headings in the tables below, here are their 
 | available   | the minimum api Level that supports this element                   |
 | required    | the minimum api Level that must implement the element              |
 
+### 1.3.2. HTML Parameters
+| heading     | meaning                               |
+| ----------- | ------------------------------------- |
+| parameter   | the name of the parameter             |
+| value       | the expected datatype                 |
+| description | description of the parameters meaning |
+
 ## 1.4. not complying to api
 It might be the case that you can use higher level api elements even if you defined the level lower than 'available', this behavior isn't supported and might not work in future versions. Data Providers not complying with the api might be removed from the config file, if you have good reason not to comply, please create an issue describing why the way you treat the api should become part of the standard.
 
-## 1.5. Lifeline diagram
 
 # 2. REST Api
+***TODO***
 
+The following chapter lays down the Rest Api, every subheading will describe another subfolder listed below. It starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json).  The following subfolders are used (where `X` ia a placeholder for the path exclusively used for the api, defined in the config file):
 
+| directory       | usage                                                           |
+| --------------- | --------------------------------------------------------------- |
+| `X/competition` | for general information about the competition                   |
+| `X/results`     | for showing the performed results and a list of all competitors |
 
-Anfragen werden in verschiedene Kategorien (eher Antworten) eingeteilt  welche unter verschiedenen Adressen erwartet werden (sieh config.json). Es ist noch festzulegen wie diese Anfragestruktur aussehen soll, hier einmal zwei grobe Möglichkeiten:
+All requests will be performed as `get`-requests, and must be answered with a response containing a json declared as `application/json`.
 
-### 2.0.1. Möglichkeit 1
-``` url
-.../api/?category=overview&...
-.../api/?category=competition&...
-```
+## 2.1. The `competition` subdirectory
 
-### 2.0.2. Möglichkeit 2
-```
-.../api
-.../api/overview
-.../api/competition?id=...
-.../api/results?id=...
-```
+| parameter | value | meaning                 |
+| --------- | :---: | ----------------------- |
+| id        | `int` | the id of a competition |
 
-eventuell eine Mischung aus beidem?
-
-
-
-## 2.1. The overview Request
-
-When the user enters the Overview, a **`get`**-Request is sent to all data providers, listed in the config file.
+### 2.1.1. with `id` parameter
 ``` json
 {
-    "name": "name",
-    "location": "location",
-    "date": "2021-11-30",
-    "isLive": true,
-    "areas": 3,
-    "id" : 12,
-    "apiLevel": "1"
+  "name": "name",
+  "location": "location",
+  "date": "2021-11-30",
+  "isLive": true,
+  "areas": 3,
+  "id": 12,
+  "apiLevel": "1"
 }
 ```
 | element  | value     | description                                        | available | required |
@@ -89,5 +93,29 @@ When the user enters the Overview, a **`get`**-Request is sent to all data provi
 | id       | `integer` | the id to identify the competition on server side  |     0     |    0     |
 | apiLevel | `string`  | describing the used api level                      |     0     |    0     |
 
+### 2.1.2. without `id`-parameter
+the response is now an array with all available competitions (all competitions to wich data can be provided). The competition object is structured as described in the above paragraph.
+```json
+[
+  {
+    "name": "name",
+    ...
+    "apiLevel": "1"
+  },
+  {
+    "name": "name",
+    ...
+    "apiLevel": "1"
+  }
+]
+```
 
 
+# 3. SSE api
+***TODO***
+
+# 4. Api queries in context
+this chapter is intended to give some context to the different queries, for example when they are called and how they are processed.
+
+## 4.1. Lifeline diagram
+***TODO***
