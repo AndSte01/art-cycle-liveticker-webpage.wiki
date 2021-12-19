@@ -100,7 +100,7 @@ All requests will be performed as `get`-requests, and must be answered with a re
 | apiLevel | `string`  | describing the used api level                                                                                       |     0     |    0     |
 
 ### 2.1.2. without `id`-parameter
-the response is now an array with all available competitions (all competitions to wich data can be provided). The competition object is structured as described in the above paragraph. The below example shows the response from a data provider being able to provide data for two competitions and only implementing the competition object with minimal requirements (for api Level 1).
+the response is now an array with all available competitions (all competitions to wich data can be provided). The competition object is structured as described in the above paragraph. The below example shows the response from a data provider being able to provide data for two competitions and only implementing the competition object with minimal requirements (for api Level 1). If no competitions are available the array is empty.
 ```json
 [
   {
