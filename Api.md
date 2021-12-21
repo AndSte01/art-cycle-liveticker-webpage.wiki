@@ -1,4 +1,4 @@
-This document describes the api powering the live-ticker-webpage. The following paragraph provides basic information about the api and rules to follow when implementing it. Suggestions on how to further improve the api are always welcome (further details [below](#14-not-complying-to-api)). More example of how to use the api are given in an separate Document.
+This document describes the api powering the live-ticker-webpage. The following paragraph provides basic information about the api and rules to follow when implementing it. Suggestions on how to further improve the api are always welcome (further details [below](#14-not-complying-to-api)). More example of how to use the api are given in a separate Document.
 
 - [1. General](#1-general)
   - [1.1. SSE, GET(/POST) and JSON](#11-sse-getpost-and-json)
@@ -23,7 +23,7 @@ This document describes the api powering the live-ticker-webpage. The following 
 ***TODO***
 
 ## 1.2. Api Levels
-To cover different data sources there are different api levels, the lower the number the less is expected and used. The levels are build to work on top of each other, meaning an element used in Level 0 is also used Level 1 or above. It is recommended to **implement at least level 2**, the use of level 0 is strongly discouraged. Level 1 is currently an intermediate solution and might be removed in the future. currently implemented api levels are:
+To cover different data sources there are different api levels, the lower the number the less is expected and used. The levels are built to work on top of each other, meaning an element used in Level 0 is also used Level 1 or above. It is recommended to **implement at least level 2**, the use of level 0 is strongly discouraged. Level 1 is currently an intermediate solution and might be removed in the future. currently implemented api levels are:
 
 | level | description                                                              |
 | :---: | ------------------------------------------------------------------------ |
@@ -86,7 +86,7 @@ All requests will be performed as `get`-requests, and must be answered with a re
   "isLive": true,
   "areas": 3,
   "id": 12,
-  "apiLevel": "1"
+  "apiLevel": 1
 }
 ```
 | element  | value     | description                                                                                                         | used  | required |
@@ -97,7 +97,7 @@ All requests will be performed as `get`-requests, and must be answered with a re
 | isLive   | `boolean` | decides wether the 'Live'-Labe is displayed or not                                                                  |   0   |    2     |
 | areas    | `integer` | The number of areas on location (`0` is allowed)                                                                    |   1   |    2     |
 | id       | `integer` | the id to identify the competition on server side, each id mustn't be used twice simultaneously by a data provider. |   0   |    0     |
-| apiLevel | `string`  | describing the used api level                                                                                       |   0   |    0     |
+| apiLevel | `int`     | describing the used api level                                                                                       |   0   |    0     |
 
 ### 2.1.2. without `id`-parameter
 the response is now an array with all available competitions (all competitions to wich data can be provided). The competition object is structured as described in the above paragraph. The below example shows the response from a data provider being able to provide data for two competitions and only implementing the competition object with minimal requirements (for api Level 1). If no competitions are available the array is empty.
@@ -105,11 +105,11 @@ the response is now an array with all available competitions (all competitions t
 [
   {
     "id": 0,
-    "apiLevel": "1"
+    "apiLevel": 1
   },
   {
     "id": 1,
-    "apiLevel": "1"
+    "apiLevel": 1
   }
 ]
 ```
