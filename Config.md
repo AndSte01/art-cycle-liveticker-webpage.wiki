@@ -8,16 +8,18 @@ This documents describes how to configure the Webpage using the config.json file
 - array of several data providers
 
 ## 2. Fields
-| name         | value | description                               |
-| ------------ | ----- | ----------------------------------------- |
-| `apiVersion` | `int` | revision of the api the server implements |
+| name       | value    | description                               |
+| ---------- | -------- | ----------------------------------------- |
+| name       | `string` | name of the data provider                 |
+| apiUrl     | `string` | url to the api                            |
+| apiVersion | `int`    | revision of the api the server implements |
 
 ## 3. Example
 ```json
 [
   {
     "name": "Testing provider",
-    "apiPath": "http://Localhost/api",
+    "apiUrl": "http://Localhost/api",
     "apiVersion": 1
   }
 ]
