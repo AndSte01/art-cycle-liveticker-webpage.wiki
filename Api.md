@@ -64,7 +64,7 @@ Data Providers not complying with the api (e. g. not providing the required data
 # 2. REST Api
 ***TODO***
 
-The following chapter lays down the Rest Api, every subheading will describe another subfolder listed below. It starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json).  The following subfolders are used (where `X` ia a placeholder for the path exclusively used for the api, defined in the config file):
+The following chapter lays down the Rest Api, every subheading will describe another subfolder listed below. It starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json).  The following subfolders are used (where `X` ia a placeholder for the url used for the api, defined in the config file):
 
 | directory       | usage                                                           |
 | --------------- | --------------------------------------------------------------- |
