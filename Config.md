@@ -15,7 +15,7 @@ This documents describes how to configure the Webpage using the config.json file
 | apiVersion | `int`    | revision of the api the server implements |
 
 ***TODO***
-The `apiUrl` might get a parametrization built in.
+The `apiUrl` element might get a parametrization built in.
 
 ## 3. Example
 ```json
