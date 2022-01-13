@@ -15,6 +15,8 @@ This documents describes how to configure the Webpage using the config.json file
 | apiUrl     | `string` | parametrized url to the api               |
 | apiVersion | `int`    | revision of the api the server implements |
 
+Every data provider must contain all the above mentioned fields.
+
 ### 2.1. apiUrl
 The `apiUrl` element has the following requirements:
 - It must contain a single placeholder `%s`, that gets replaced with the different keywords (e. g. competition) described in the Api documentation.
@@ -27,7 +29,12 @@ If you're using `%s` in context of a parameter (in your `apiUrl` element), be aw
 [
   {
     "name": "Testing provider",
-    "apiUrl": "http://Localhost/api?cat=%s&",
+    "apiUrl": "http://Localhost/api?kwd=%s&",
+    "apiVersion": 1
+  },
+  {
+    "name": "Testing provider",
+    "apiUrl": "http://Localhost/api/%s?",
     "apiVersion": 1
   }
 ]
