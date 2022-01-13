@@ -6,7 +6,7 @@ This documents describes how to configure the Webpage using the config.json file
 - [3. Example](#3-example)
 
 ## 1. General
-- array of several data providers
+The Config file is a json file containing an array of elements each describing a different data provider.
 
 ## 2. Fields
 | name       | value    | description                               |
