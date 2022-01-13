@@ -9,7 +9,7 @@ This document describes the api powering the live-ticker-webpage. The following 
     - [1.3.3. HTML Parameters](#133-html-parameters)
   - [1.4. not complying with the api](#14-not-complying-with-the-api)
 - [2. REST Api](#2-rest-api)
-  - [2.1. The `competition` subdirectory](#21-the-competition-subdirectory)
+  - [2.1. The `competition` keyword](#21-the-competition-keyword)
     - [2.1.1. with `id` parameter](#211-with-id-parameter)
     - [2.1.2. without `id`-parameter](#212-without-id-parameter)
 - [3. SSE api](#3-sse-api)
@@ -64,16 +64,16 @@ Data Providers not complying with the api (e. g. not providing the required data
 # 2. REST Api
 ***TODO***
 
-The following chapter lays down the Rest Api, every subheading will describe another subfolder listed below. It starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json).  The following subfolders are used (where `X` ia a placeholder for the url used for the api, defined in the config file):
+The following chapter lays down the Rest Api, every subheading will describe another keyword listed below. Those keywords will be inserted in place of `%s` as described in the Config documentation. Every subheading starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json). The following keywords are used:
 
-| directory       | usage                                                           |
-| --------------- | --------------------------------------------------------------- |
-| `X/competition` | for general information about the competition                   |
-| `X/results`     | for showing the performed results and a list of all competitors |
+| keyword       | usage                                                           |
+| ------------- | --------------------------------------------------------------- |
+| `competition` | for general information about the competition                   |
+| `results`     | for showing the performed results and a list of all competitors |
 
 All requests will be performed as `get`-requests, and must be answered with a response containing a json declared as `application/json`.
 
-## 2.1. The `competition` subdirectory
+## 2.1. The `competition` keyword
 
 | parameter | value | meaning                 |
 | --------- | :---: | ----------------------- |

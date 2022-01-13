@@ -22,14 +22,19 @@ The `apiUrl` element has the following requirements:
 - It must contain a single placeholder `%s`, that gets replaced with the different keywords (e. g. competition) described in the Api documentation.
 - It must end in way that allows appending of parameters (in form of a string) to the url, without any leading characters (e. g. ?, &), without voiding the urls validity. In other words, the `apiUrl` element must end with `?` (e. g. `http://localhost/%s?`) or `&` (e. g. `http://localhost/api?xyz=%s&`) so the parameter string (e. g. `y=1&z=3`) can be added directly to the string, with the result (e. g. `http://localhost/%s?b=1&c=3` or `http://localhost/api?xyz=%s&y=1&z=3`) still being a valid url.
 
-If you're using `%s` in context of a parameter (in your `apiUrl` element), be aware of not interfering with Api parameter names.
+The parameter `kwd` is reserved for passing keywords to the server, and therefore should be used whenever possible. If you're using `%s` in context of a parameter (not calling it `kwd`), be aware of not interfering with other Api parameter names.
 
 ## 3. Example
 ```json
 [
   {
     "name": "Testing provider",
-    "apiUrl": "http://Localhost/api?kwd=%s&",
+    "apiUrl": "http://Localhost/api?kwd=%s&", // recommended
+    "apiVersion": 1
+  },
+  {
+    "name": "Testing provider",
+    "apiUrl": "http://Localhost/api?kcat=%s&", // works but is discouraged
     "apiVersion": 1
   },
   {
