@@ -12,6 +12,7 @@ This document describes the api powering the live-ticker-webpage. The following 
   - [2.1. The `competition` keyword](#21-the-competition-keyword)
     - [2.1.1. with `id` parameter](#211-with-id-parameter)
     - [2.1.2. without `id`-parameter](#212-without-id-parameter)
+  - [2.2. The `results` keyword](#22-the-results-keyword)
 - [3. SSE Api](#3-sse-api)
 - [4. Api queries in context](#4-api-queries-in-context)
   - [4.1. Lifeline diagram](#41-lifeline-diagram)
@@ -117,6 +118,10 @@ the response is now an array with all available competitions (all competitions t
   }
 ]
 ```
+
+## 2.2. The `results` keyword
+
+
 
 # 3. SSE Api
 ***TODO***
