@@ -12,7 +12,7 @@ This document describes the api powering the live-ticker-webpage. The following 
   - [2.1. The `competition` keyword](#21-the-competition-keyword)
     - [2.1.1. with `id` parameter](#211-with-id-parameter)
     - [2.1.2. without `id`-parameter](#212-without-id-parameter)
-- [3. SSE api](#3-sse-api)
+- [3. SSE Api](#3-sse-api)
 - [4. Api queries in context](#4-api-queries-in-context)
   - [4.1. Lifeline diagram](#41-lifeline-diagram)
 
@@ -64,7 +64,7 @@ Data Providers not complying with the api (e. g. not providing the required data
 # 2. REST Api
 ***TODO***
 
-The following chapter lays down the Rest Api, every subheading will describe another keyword listed below. Those keywords will be inserted in place of `%s` as described in the Config documentation. Every subheading starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json). The following keywords are used:
+The following chapter lays down the Rest Api, every subheading will describe another keyword listed below. Those keywords will be inserted in place of `%s` in the rest Api Url as described in the Config documentation. Every subheading starts with a list of parameters being used in the described query and what behavior to expect for different scenarios (the desired responses are given using sample json). The following keywords are used:
 
 | keyword       | usage                                                           |
 | ------------- | --------------------------------------------------------------- |
@@ -118,7 +118,7 @@ the response is now an array with all available competitions (all competitions t
 ]
 ```
 
-# 3. SSE api
+# 3. SSE Api
 ***TODO***
 
 # 4. Api queries in context
