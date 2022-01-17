@@ -1,4 +1,4 @@
-This document describes the api powering the live-ticker-webpage. The following paragraph provides basic information about the api and rules to follow when implementing it. Suggestions on how to further improve the api are always welcome (further details [below](#14-not-complying-to-api)). More example of how to use the api are given in a separate Document.
+This document describes the api powering the live-ticker-webpage. The following paragraph provides basic information about the api and rules to follow when implementing it. Suggestions on how to further improve the api are always welcome (further details [below](#14-not-complying-with-the-api)). More example of how to use the api are given in a separate Document.
 
 - [1. General](#1-general)
   - [1.1. SSE, GET(/POST) and JSON](#11-sse-getpost-and-json)
@@ -7,7 +7,7 @@ This document describes the api powering the live-ticker-webpage. The following 
     - [1.3.1. General](#131-general)
     - [1.3.2. Json](#132-json)
     - [1.3.3. HTML Parameters](#133-html-parameters)
-  - [1.4. not complying with the api](#14-not-complying-with-the-api)
+  - [1.4. Not complying with the api](#14-not-complying-with-the-api)
 - [2. REST Api](#2-rest-api)
   - [2.1. The `competition` keyword](#21-the-competition-keyword)
     - [2.1.1. with `id` parameter](#211-with-id-parameter)
@@ -57,7 +57,7 @@ To better understand the different headings in the tables below or other words, 
 | value       | the expected datatype                 |
 | description | description of the parameters meaning |
 
-## 1.4. not complying with the api
+## 1.4. Not complying with the api
 Data Providers not complying with the api (e. g. not providing the required data for the selected feature set) might be removed from the config file, if you have good reason not to comply, please create an issue describing why the way you treat the api should become part of the standard.
 
 
